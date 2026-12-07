@@ -15,15 +15,15 @@ from pathlib import Path
 
 import pytest
 
-from openrois.components.reachy_mini import (
+from openrois_adapter_reachy_mini.components import (
     PiperSynthesizer,
     ReachyMiniConnection,
     ReachyMiniSpeechSynthesis,
     Synthesizer,
     ToneSynthesizer,
 )
-from openrois.components.reachy_mini.daemon_media import DaemonMedia, DaemonMediaError
-from openrois.components.reachy_mini.synthesizers import scale_wav
+from openrois_adapter_reachy_mini.components.daemon_media import DaemonMedia, DaemonMediaError
+from openrois_adapter_reachy_mini.components.synthesizers import scale_wav
 from tests._fakes import FakeDaemonHttp, FakeSdk
 from tests.conftest import Host, Robot
 

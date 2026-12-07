@@ -9,7 +9,7 @@ import time
 
 import pytest
 
-from openrois.components.reachy_mini import (
+from openrois_adapter_reachy_mini.components import (
     EMOTIONS_LIBRARY,
     EXPRESSIONS,
     ReachyMiniConnection,

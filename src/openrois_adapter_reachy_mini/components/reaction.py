@@ -33,8 +33,8 @@ from openrois.components.core import (
 from openrois.interfaces.components import REACTION_PROFILE
 from openrois.interfaces.service import CompletedStatus
 
-from openrois.components.reachy_mini.connection import ReachyMiniConnection
-from openrois.components.reachy_mini.moves import (
+from openrois_adapter_reachy_mini.components.connection import ReachyMiniConnection
+from openrois_adapter_reachy_mini.components.moves import (
     EXPRESSIONS,
     BlendedMove,
     Keyframe,

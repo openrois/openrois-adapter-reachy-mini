@@ -10,7 +10,7 @@ import time
 
 import pytest
 
-from openrois.components.reachy_mini import (
+from openrois_adapter_reachy_mini.components import (
     EXPRESSIONS,
     Keyframe,
     ReachyMiniConnection,
@@ -19,7 +19,7 @@ from openrois.components.reachy_mini import (
     ReachyMiniSpeechSynthesis,
     ReachyMiniSystemInformation,
 )
-from openrois.components.reachy_mini.moves import REST_ANTENNAS, BlendedMove, KeyframeMove
+from openrois_adapter_reachy_mini.components.moves import REST_ANTENNAS, BlendedMove, KeyframeMove
 from tests import _fakes
 from tests._fakes import FakeSdk, create_head_pose, linear_pose_interpolation, pitch_of
 from tests.conftest import Host, Robot
@@ -219,7 +219,7 @@ async def test_the_watchdog_survives_a_failing_check(
         checks += 1
         raise RuntimeError("The SDK broke")
 
-    monkeypatch.setattr("openrois.components.reachy_mini.connection._alive", broken)
+    monkeypatch.setattr("openrois_adapter_reachy_mini.components.connection._alive", broken)
     await asyncio.sleep(0.1)
     assert checks > 1  # Each failed check is followed by the next one.
     monkeypatch.undo()
