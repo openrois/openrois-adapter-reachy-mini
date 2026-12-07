@@ -9,11 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The components moved from `openrois.components.reachy_mini` to `openrois_adapter_reachy_mini.components`, so the
-  distribution has one import root, `openrois_adapter_reachy_mini`, and installs nothing under the `openrois`
-  namespace, which is left to the packages of the OpenRoIS monorepo. Code that imports
-  the components must use the new path; the old one is gone. The `openrois-adapter-reachy-mini`
-  command and `adapter.yaml` do not change.
+- The components moved from `openrois.components.reachy_mini` to
+  `openrois_adapter_reachy_mini.components`, so the distribution has one import root,
+  `openrois_adapter_reachy_mini`, and installs nothing under the `openrois` namespace,
+  which is left to the packages of the OpenRoIS monorepo. Code that imports the
+  components must use the new path; the old one is gone. The
+  `openrois-adapter-reachy-mini` command and `adapter.yaml` do not change.
 
 ## [0.1.0] - 2026-11-10
 
