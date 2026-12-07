@@ -15,7 +15,9 @@ from openrois.gateway.app import Gateway
 from openrois.gateway.config import GatewayConfig
 from websockets.asyncio.client import connect
 
-from openrois.components.reachy_mini import (
+from openrois_adapter_reachy_mini import ReachyMiniConfig, build_engine
+from openrois_adapter_reachy_mini.cli import load_config
+from openrois_adapter_reachy_mini.components import (
     PiperSynthesizer,
     ReachyMiniConnection,
     ReachyMiniPersonDetection,
@@ -24,8 +26,6 @@ from openrois.components.reachy_mini import (
     ReachyMiniSystemInformation,
     ToneSynthesizer,
 )
-from openrois_adapter_reachy_mini import ReachyMiniConfig, build_engine
-from openrois_adapter_reachy_mini.cli import load_config
 from openrois_adapter_reachy_mini.workflow import Client, WorkflowFailed, run_workflow
 from tests._fakes import FakeSdk
 

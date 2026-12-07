@@ -2,19 +2,24 @@
 
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
 
 import openrois.components.core
 
-import openrois.components.reachy_mini
 import openrois_adapter_reachy_mini
+import openrois_adapter_reachy_mini.components
 
 
-def test_components_share_the_openrois_namespace() -> None:
-    """openrois.components.reachy_mini sits next to openrois.components.core."""
-    assert openrois.components.reachy_mini.__name__ == "openrois.components.reachy_mini"
+def test_components_live_under_the_adapter_package() -> None:
+    """The components sit in the components subpackage; nothing ships under openrois."""
+    assert (
+        openrois_adapter_reachy_mini.components.__name__
+        == "openrois_adapter_reachy_mini.components"
+    )
+    assert importlib.util.find_spec("openrois.components.reachy_mini") is None
     assert openrois.components.core.Component is not None
 
 
@@ -25,7 +30,7 @@ def test_adapter_package_imports() -> None:
 def test_components_import_without_the_sdk() -> None:
     """Importing the components and the adapter never imports the Reachy Mini SDK."""
     code = (
-        "import sys, openrois.components.reachy_mini, openrois_adapter_reachy_mini\n"
+        "import sys, openrois_adapter_reachy_mini.components, openrois_adapter_reachy_mini\n"
         "print('reachy_mini' in sys.modules)"
     )
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)

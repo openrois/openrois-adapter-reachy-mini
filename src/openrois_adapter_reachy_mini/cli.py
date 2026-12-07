@@ -39,7 +39,7 @@ from openrois.engine import Engine, WsClient
 from openrois.engine.config import AdapterConfig, ConfigError, load_adapter_config
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from openrois.components.reachy_mini import (
+from openrois_adapter_reachy_mini.components import (
     EMOTIONS_LIBRARY,
     ConnectionMode,
     PiperSynthesizer,

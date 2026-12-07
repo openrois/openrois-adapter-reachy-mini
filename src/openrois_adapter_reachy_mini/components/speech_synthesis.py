@@ -45,9 +45,9 @@ from openrois.interfaces.components import SPEECH_SYNTHESIS_PROFILE
 from openrois.interfaces.profiles import HRIComponentProfile
 from openrois.interfaces.service import CompletedStatus
 
-from openrois.components.reachy_mini.connection import ReachyMiniConnection
-from openrois.components.reachy_mini.daemon_media import DaemonMedia, DaemonMediaError
-from openrois.components.reachy_mini.synthesizers import (
+from openrois_adapter_reachy_mini.components.connection import ReachyMiniConnection
+from openrois_adapter_reachy_mini.components.daemon_media import DaemonMedia, DaemonMediaError
+from openrois_adapter_reachy_mini.components.synthesizers import (
     DEFAULT_CHARACTER,
     Synthesizer,
     ToneSynthesizer,

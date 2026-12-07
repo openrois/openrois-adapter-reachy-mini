@@ -349,10 +349,10 @@ The adapter reconnects to the gateway whenever the connection drops. Ctrl+C stop
 
 ## Layout
 
-- `src/openrois/components/reachy_mini/`: the components, imported as
-  `openrois.components.reachy_mini`.
 - `src/openrois_adapter_reachy_mini/`: the adapter command, one process per robot, and
   `workflow`, the end-to-end check.
+- `src/openrois_adapter_reachy_mini/components/`: the components, imported as
+  `openrois_adapter_reachy_mini.components`.
 - `scripts/spike.py`: checks how the installed Reachy Mini SDK behaves on the robot or
   the simulator, and writes a JSON report.
 

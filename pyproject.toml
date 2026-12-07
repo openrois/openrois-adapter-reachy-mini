@@ -53,11 +53,10 @@ Issues = "https://github.com/openrois/openrois-adapter-reachy-mini/issues"
 [project.scripts]
 openrois-adapter-reachy-mini = "openrois_adapter_reachy_mini.cli:main"
 
-# openrois and openrois.components are namespace packages shared with the other OpenRoIS
-# distributions, so this one ships only openrois/components/reachy_mini/, next to the
-# adapter process.
+# One import root, openrois_adapter_reachy_mini, with the components in its components
+# subpackage. The openrois namespace is left to the packages of the OpenRoIS monorepo.
 [tool.hatch.build.targets.wheel]
-packages = ["src/openrois", "src/openrois_adapter_reachy_mini"]
+packages = ["src/openrois_adapter_reachy_mini"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

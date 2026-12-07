@@ -22,25 +22,25 @@ camera or the speaker also use its ``media``::
 The components import the SDK when they connect, so this package imports without it.
 """
 
-from openrois.components.reachy_mini.connection import (
+from openrois_adapter_reachy_mini.components.connection import (
     ConnectionMode,
     ReachyMiniConnection,
     ReachyMiniMedia,
 )
-from openrois.components.reachy_mini.moves import EXPRESSIONS, Keyframe
-from openrois.components.reachy_mini.person_detection import ReachyMiniPersonDetection
-from openrois.components.reachy_mini.reaction import (
+from openrois_adapter_reachy_mini.components.moves import EXPRESSIONS, Keyframe
+from openrois_adapter_reachy_mini.components.person_detection import ReachyMiniPersonDetection
+from openrois_adapter_reachy_mini.components.reaction import (
     DEFAULT_REACTION,
     EMOTIONS_LIBRARY,
     ReachyMiniReaction,
 )
-from openrois.components.reachy_mini.speech_synthesis import ReachyMiniSpeechSynthesis
-from openrois.components.reachy_mini.synthesizers import (
+from openrois_adapter_reachy_mini.components.speech_synthesis import ReachyMiniSpeechSynthesis
+from openrois_adapter_reachy_mini.components.synthesizers import (
     PiperSynthesizer,
     Synthesizer,
     ToneSynthesizer,
 )
-from openrois.components.reachy_mini.system_information import ReachyMiniSystemInformation
+from openrois_adapter_reachy_mini.components.system_information import ReachyMiniSystemInformation
 
 __all__ = [
     "DEFAULT_REACTION",
