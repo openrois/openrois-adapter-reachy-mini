@@ -22,7 +22,9 @@ The settings come from the engine's adapter loader: the defaults of
 ``ReachyMiniConfig``, then ``adapter.yaml`` (named by ``--config`` or
 ``OPENROIS_ADAPTER_CONFIG``), then the ``OPENROIS_ADAPTER_*`` environment variables,
 then the flags. The environment and the flags set only the gateway URL, the engine id,
-the robot's address and the log level. Everything else comes from the file.
+the robot's address and the log level, and the environment also the gateway token,
+``OPENROIS_ADAPTER_GATEWAY_TOKEN``, for a gateway that authenticates. Everything else
+comes from the file.
 """
 
 from __future__ import annotations
@@ -263,4 +265,4 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     if config.speech_synthesis.piper_voices is None:
         logger.info("No Piper voices, so the robot speaks with a tone. See speech_synthesis")
-    WsClient(build_engine(config), config.gateway_url).run()
+    WsClient(build_engine(config), config.gateway_url, token=config.gateway_token).run()

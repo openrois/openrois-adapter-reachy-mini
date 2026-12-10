@@ -10,12 +10,14 @@ from typing import Any
 
 import pytest
 from openrois.engine import WsClient
+from openrois.engine.auth import hash_token, new_token
 from openrois.engine.config import ConfigError
 from openrois.gateway.app import Gateway
 from openrois.gateway.config import GatewayConfig
 from websockets.asyncio.client import connect
+from websockets.exceptions import InvalidStatus
 
-from openrois_adapter_reachy_mini import ReachyMiniConfig, build_engine
+from openrois_adapter_reachy_mini import ReachyMiniConfig, build_engine, cli
 from openrois_adapter_reachy_mini.cli import load_config
 from openrois_adapter_reachy_mini.components import (
     PiperSynthesizer,
@@ -82,6 +84,26 @@ def test_the_environment_and_the_flags_set_the_four_common_settings(tmp_path: Pa
     assert config.engine_id == "reachy_real"  # The flag wins over the environment.
     assert config.robot_address == "192.168.1.20"  # The environment wins over the file.
     assert config.gateway_url == "ws://gateway:8765"
+
+
+def test_the_adapter_signs_in_with_the_token_of_the_environment(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    served: list[tuple[str, str | None]] = []
+
+    class Recorder:
+        def __init__(self, engine: object, gateway_url: str, *, token: str | None = None) -> None:
+            served.append((gateway_url, token))
+
+        def run(self) -> None:
+            pass
+
+    monkeypatch.setattr(cli, "WsClient", Recorder)
+    monkeypatch.setenv("OPENROIS_ADAPTER_GATEWAY_TOKEN", "ort_from_env")
+    path = tmp_path / "adapter.yaml"
+    path.write_text("engine_id: reachy_sim\nsimulator: true\n")
+    cli.main(["--config", str(path)])
+    assert served == [("ws://127.0.0.1:8765", "ort_from_env")]
 
 
 def test_the_simulator_is_only_a_setting_of_the_file(tmp_path: Path) -> None:
@@ -395,3 +417,59 @@ async def test_the_workflow_fails_when_the_operator_did_not_hear_the_robot(
             gateway, "reachy_sim", stop_daemon=nothing, start_daemon=nothing, confirm=unheard
         )
     assert questions and "Hello, I am Reachy Mini." in questions[0]
+
+
+async def test_the_adapter_and_the_workflow_sign_in_to_a_gateway_that_authenticates(
+    tmp_path: Path, sdk: FakeSdk
+) -> None:
+    adapter_token, client_token = new_token(), new_token()
+    auth = tmp_path / "auth.yaml"
+    auth.write_text(
+        "clients:\n"
+        f"  - name: app\n    token_sha256: {hash_token(client_token)}\n"
+        "    allow: {see: ['*'], bind: ['*']}\n"
+        "adapters:\n"
+        f"  - name: reachy_sim\n    token_sha256: {hash_token(adapter_token)}\n"
+    )
+    server = Gateway(GatewayConfig(engine_id="lab", port=0, child_timeout=1.0, auth_file=auth))
+    await server.start()
+    url = f"ws://127.0.0.1:{server.port}"
+    robot = ReachyMiniConfig(
+        gateway_url=url, engine_id="reachy_sim", simulator=True, time_scale=0.2
+    )
+    adapter = asyncio.create_task(
+        WsClient(build_engine(robot), url, token=adapter_token).run_async()
+    )
+    try:
+        async with asyncio.timeout(5.0):
+            while server.engine.child_engine_ids() != ["reachy_sim"]:
+                await asyncio.sleep(0.01)
+
+        async def nothing() -> None:
+            pass
+
+        with pytest.raises(InvalidStatus):
+            await run_workflow(
+                url, "reachy_sim", stop_daemon=nothing, start_daemon=nothing, token=""
+            )
+        sdk.robot("localhost").show(0)
+
+        async def stop() -> None:
+            sdk.stop_daemon("localhost")
+
+        async def start() -> None:
+            sdk.start_daemon("localhost")
+
+        steps = await run_workflow(
+            url,
+            "reachy_sim",
+            stop_daemon=stop,
+            start_daemon=start,
+            timeout=10.0,
+            token=client_token,
+        )
+        assert steps[-1].name == "disconnect"
+    finally:
+        adapter.cancel()
+        await asyncio.gather(adapter, return_exceptions=True)
+        await server.stop()

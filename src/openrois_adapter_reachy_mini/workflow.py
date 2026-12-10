@@ -18,6 +18,9 @@ A completed speech only says that the daemon took the sound, so after the speech
 workflow asks whether the robot was heard, unless ``--yes`` is given. Reaction and
 SpeechSynthesis take one bind at a time: while another application holds one, such as
 an MCP server that bound it for an agent, the workflow stops at ``bind`` and says so.
+
+Against a gateway that authenticates, the workflow signs in with the client token in
+``OPENROIS_TOKEN``, as the OpenRoIS SDKs do.
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ import argparse
 import asyncio
 import json
 import logging
+import os
 import sys
 import time
 import urllib.request
@@ -165,6 +169,7 @@ async def run_workflow(
     timeout: float = 30.0,
     on_step: Callable[[Step], None] | None = None,
     confirm: Confirm | None = None,
+    token: str | None = None,
 ) -> list[Step]:
     """Run the workflow against the robot ``engine_id`` behind a gateway.
 
@@ -177,6 +182,8 @@ async def run_workflow(
         on_step: Called after each step that passed.
         confirm: Asks the operator whether the robot spoke, after the speech. Without
             it, the completion status alone decides.
+        token: The client's bearer token, for a gateway that authenticates. Defaults to
+            ``OPENROIS_TOKEN``.
 
     Returns:
         The steps, in order, each with how long it took.
@@ -196,7 +203,9 @@ async def run_workflow(
         if on_step is not None:
             on_step(step)
 
-    async with connect(gateway_url) as connection:
+    token = token if token is not None else os.environ.get("OPENROIS_TOKEN")
+    headers = {"Authorization": f"Bearer {token}"} if token else None
+    async with connect(gateway_url, additional_headers=headers) as connection:
         client = Client(connection)
         client.start()
         try:

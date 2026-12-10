@@ -7,8 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- The adapter signs in to a gateway that authenticates (OpenRoIS 0.2.0) with the token in
+  `OPENROIS_ADAPTER_GATEWAY_TOKEN`, the `gateway_token` setting. It has no flag, which
+  would show the token in the process list.
+- The workflow script signs in as a client with the token in `OPENROIS_TOKEN`.
+
 ### Changed
 
+- The adapter requires `openrois-interfaces`, `openrois-engine` and
+  `openrois-components-core` 0.2.0 or later, before 0.3, in step with OpenRoIS 0.2.0.
 - The components moved from `openrois.components.reachy_mini` to
   `openrois_adapter_reachy_mini.components`, so the distribution has one import root,
   `openrois_adapter_reachy_mini`, and installs nothing under the `openrois` namespace,
@@ -105,7 +116,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `resume`: a suspended Reaction or SpeechSynthesis holds its next start until
   `resume`.
 
-[unreleased]: https://github.com/openrois/openrois-adapter-reachy-mini/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/openrois/openrois-adapter-reachy-mini/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/openrois/openrois-adapter-reachy-mini/releases/tag/v0.2.0
 [0.1.0]: https://github.com/openrois/openrois-adapter-reachy-mini/releases/tag/v0.1.0
 [0.1.0a2]: https://github.com/openrois/openrois-adapter-reachy-mini/releases/tag/v0.1.0-alpha.2
 [0.1.0a1]: https://github.com/openrois/openrois-adapter-reachy-mini/releases/tag/v0.1.0-alpha.1
