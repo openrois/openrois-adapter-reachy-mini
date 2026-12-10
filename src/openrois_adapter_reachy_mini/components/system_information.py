@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 from openrois.components.core import Component, component, query
 from openrois.interfaces.components import SYSTEM_INFORMATION_PROFILE
 
-from openrois.components.reachy_mini.connection import ReachyMiniConnection
+from openrois_adapter_reachy_mini.components.connection import ReachyMiniConnection
 
 
 @component(SYSTEM_INFORMATION_PROFILE)

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "openrois-adapter-reachy-mini"
-version = "0.1.0"
+version = "0.2.0"
 description = "OpenRoIS adapter for the Pollen Robotics Reachy Mini: canonical RoIS components for the robot and its simulator"
 readme = "README.md"
 license = "Apache-2.0"
@@ -22,14 +22,13 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Human Machine Interfaces",
 ]
-# The OpenRoIS packages from PyPI. Engine 0.1.0a2 is the floor because the adapter
-# process hosts the child engine, and from that release a second gateway client that
-# subscribes to the same event gets its own subscription. The cap keeps a later
-# pre-release series, which may change the component API, from breaking this release.
+# The OpenRoIS packages from PyPI. Engine 0.2.0 is the floor because from that release
+# the adapter can sign in to a gateway that authenticates, with gateway_token. The cap
+# keeps a later series, which may change the component API, from breaking this release.
 dependencies = [
-    "openrois-interfaces>=0.1.0,<0.2",
-    "openrois-components-core>=0.1.0,<0.2",
-    "openrois-engine>=0.1.0,<0.2",
+    "openrois-interfaces>=0.2.0,<0.3",
+    "openrois-components-core>=0.2.0,<0.3",
+    "openrois-engine>=0.2.0,<0.3",
 ]
 
 [project.optional-dependencies]
@@ -42,7 +41,7 @@ dev = [
     "pytest-asyncio>=1.0",
     "mypy>=1.8",
     "ruff>=0.4",
-    "openrois-gateway>=0.1.0,<0.2",
+    "openrois-gateway>=0.2.0,<0.3",
 ]
 
 [project.urls]
@@ -53,11 +52,10 @@ Issues = "https://github.com/openrois/openrois-adapter-reachy-mini/issues"
 [project.scripts]
 openrois-adapter-reachy-mini = "openrois_adapter_reachy_mini.cli:main"
 
-# openrois and openrois.components are namespace packages shared with the other OpenRoIS
-# distributions, so this one ships only openrois/components/reachy_mini/, next to the
-# adapter process.
+# One import root, openrois_adapter_reachy_mini, with the components in its components
+# subpackage. The openrois namespace is left to the packages of the OpenRoIS monorepo.
 [tool.hatch.build.targets.wheel]
-packages = ["src/openrois", "src/openrois_adapter_reachy_mini"]
+packages = ["src/openrois_adapter_reachy_mini"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

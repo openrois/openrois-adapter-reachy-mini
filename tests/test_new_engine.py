@@ -17,7 +17,7 @@ from openrois.interfaces.components import (
 )
 from openrois.interfaces.profiles import HRIComponentProfile
 
-from openrois.components.reachy_mini import (
+from openrois_adapter_reachy_mini.components import (
     ReachyMiniConnection,
     ReachyMiniPersonDetection,
     ReachyMiniReaction,

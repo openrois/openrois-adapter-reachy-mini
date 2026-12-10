@@ -7,8 +7,8 @@ import logging
 
 import pytest
 
-from openrois.components.reachy_mini import ReachyMiniConnection, ReachyMiniPersonDetection
-from openrois.components.reachy_mini.person_detection import Debounce
+from openrois_adapter_reachy_mini.components import ReachyMiniConnection, ReachyMiniPersonDetection
+from openrois_adapter_reachy_mini.components.person_detection import Debounce
 from tests._fakes import FakeSdk
 from tests.conftest import Host, Robot
 

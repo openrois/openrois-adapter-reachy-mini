@@ -100,7 +100,7 @@ jobs:
         run: |
           python -m venv /tmp/clean
           /tmp/clean/bin/pip install dist/*.whl
-          /tmp/clean/bin/python -c "import openrois.components.reachy_mini, openrois_adapter_reachy_mini"
+          /tmp/clean/bin/python -c "import openrois_adapter_reachy_mini.components, openrois_adapter_reachy_mini"
           /tmp/clean/bin/openrois-adapter-reachy-mini --help
 
       # The release carries the wheel that passed the clean install. It is stored before the

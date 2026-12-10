@@ -34,7 +34,7 @@ from openrois.components.core import Component, command, component, event
 from openrois.interfaces.common import ComponentStatus
 from openrois.interfaces.components import PERSON_DETECTION_PROFILE
 
-from openrois.components.reachy_mini.connection import ReachyMiniConnection
+from openrois_adapter_reachy_mini.components.connection import ReachyMiniConnection
 
 logger = logging.getLogger(__name__)
 
