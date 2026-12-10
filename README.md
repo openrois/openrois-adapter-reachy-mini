@@ -32,7 +32,7 @@ serves the robot's four components.
 
 ## Status
 
-Version 0.1.0, alpha, pre-1.0, unstable API. The four components and the adapter command
+Version 0.2.0, alpha, pre-1.0, unstable API. The four components and the adapter command
 run on the released `openrois-engine`, `openrois-components-core` and
 `openrois-interfaces`. The whole workflow below passes against Pollen's simulator, and the
 adapter has driven a Reachy Mini Wireless with daemon 1.14.0 over Wi-Fi. The settings and
@@ -312,8 +312,8 @@ louder robot, raise the robot's own volume.
 ### Settings
 
 The settings come from `adapter.yaml`, named by `--config` or `OPENROIS_ADAPTER_CONFIG`.
-The four settings at the top can also come from the environment or a flag, which win
-over the file:
+The settings at the top can also come from the environment or a flag, which win over the
+file:
 
 | Setting | Flag | Environment | Default | What it is |
 |---------|------|-------------|---------|------------|
@@ -321,6 +321,19 @@ over the file:
 | `engine_id` | `--engine-id` | `OPENROIS_ADAPTER_ENGINE_ID` | `reachy_mini` | The engine id, the first part of every ref |
 | `robot_address` | `--robot-address` | `OPENROIS_ADAPTER_ROBOT_ADDRESS` | `reachy-mini.local` | The host of the robot's daemon on the network: an IP address, or a `.local` name |
 | `log_level` | `--log-level` | `OPENROIS_ADAPTER_LOG_LEVEL` | `info` | `debug`, `info`, `warning` or `error` |
+| `gateway_token` | none | `OPENROIS_ADAPTER_GATEWAY_TOKEN` | none | The adapter's token, for a gateway that authenticates. Set it in the environment: a flag would show it in the process list |
+
+A gateway started with an auth file accepts only the identities in it. Create one for
+the adapter on the gateway's machine, with its engine id as the name, and give the token
+it prints to the adapter:
+
+```bash
+openrois-gateway auth add reachy_real --adapter     # Prints the token once
+OPENROIS_ADAPTER_GATEWAY_TOKEN=<the token> openrois-adapter-reachy-mini --config adapter.yaml
+```
+
+The workflow script signs in as a client with the token in `OPENROIS_TOKEN`. See
+[Securing a gateway](https://github.com/openrois/openrois/blob/main/docs/securing-a-gateway.md).
 
 The others are only in the file:
 
@@ -369,7 +382,7 @@ mypy
 pytest
 ```
 
-A tag such as `v0.1.0-alpha.1` releases the version of `pyproject.toml`, 0.1.0a1, to
+A tag such as `v0.2.0` releases the version of `pyproject.toml`, 0.2.0, to
 PyPI, and then creates the GitHub release with its section of the changelog.
 
 ## License
